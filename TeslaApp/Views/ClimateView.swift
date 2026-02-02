@@ -48,6 +48,16 @@ struct ClimateView: View {
                 Spacer()
                 CircleProgressView(progress: $progress)
                     .frame(width: 200, height: 200)
+                    .onChange(of: progress) { newValue in
+                        // Track climate control adjustment
+                        if isActive && newValue > 0.1 {
+                            PendoManager.shared().track("climate_control_adjusted", properties: [
+                                "climate_mode": activeId.isEmpty ? "none" : activeId,
+                                "temperature_celsius": String(Int(newValue * 100)),
+                                "user_id": "user_123" // Replace with actual user ID
+                            ])
+                        }
+                    }
                 
                 Spacer()
                 ScrollView {

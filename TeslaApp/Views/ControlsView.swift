@@ -40,6 +40,14 @@ struct ControlsView: View {
                 Text("Valet Mode")
                     .fontWeight(.semibold)
             }
+            .onChange(of: status) { newValue in
+                // Track valet mode toggle
+                PendoManager.shared().track("valet_mode_toggled", properties: [
+                    "valet_mode_enabled": String(newValue),
+                    "user_id": "user_123", // Replace with actual user ID
+                    "vehicle_id": "vehicle_456" // Replace with actual vehicle ID
+                ])
+            }
             .padding(.horizontal)
             
         }
@@ -65,18 +73,60 @@ struct CarControlsActionView: View {
         VStack(spacing: 15){
             HStack(alignment: .center, spacing: 20) {
                 Spacer()
-                ActionItem(icon: "flashlight.on.fill", text: "Flash")
-                ActionItem(icon: "speaker.wave.2.fill", text: "Hank")
-                ActionItem(icon: "key.fill", text: "Start")
+                Button(action: {
+                    // Track flash activated
+                    PendoManager.shared().track("flash_activated", properties: [
+                        "user_id": "user_123", // Replace with actual user ID
+                        "vehicle_id": "vehicle_456" // Replace with actual vehicle ID
+                    ])
+                }) {
+                    ActionItem(icon: "flashlight.on.fill", text: "Flash")
+                }
+                Button(action: {
+                    // Track horn activated
+                    PendoManager.shared().track("horn_activated", properties: [
+                        "user_id": "user_123", // Replace with actual user ID
+                        "vehicle_id": "vehicle_456" // Replace with actual vehicle ID
+                    ])
+                }) {
+                    ActionItem(icon: "speaker.wave.2.fill", text: "Hank")
+                }
+                Button(action: {
+                    // Track vehicle started
+                    PendoManager.shared().track("vehicle_started", properties: [
+                        "user_id": "user_123", // Replace with actual user ID
+                        "vehicle_id": "vehicle_456", // Replace with actual vehicle ID
+                        "start_method": "app"
+                    ])
+                }) {
+                    ActionItem(icon: "key.fill", text: "Start")
+                }
                 Spacer()
             }
             .padding()
-            
+
             HStack(alignment: .center, spacing: 20) {
                 Spacer()
-                ActionItem(icon: "arrow.up.bin", text: "Front Trunk")
-                ActionItem(icon: "arrow.up.square", text: "Trunk")
-                
+                Button(action: {
+                    // Track front trunk opened
+                    PendoManager.shared().track("front_trunk_opened", properties: [
+                        "user_id": "user_123", // Replace with actual user ID
+                        "vehicle_id": "vehicle_456" // Replace with actual vehicle ID
+                    ])
+                }) {
+                    ActionItem(icon: "arrow.up.bin", text: "Front Trunk")
+                }
+                Button(action: {
+                    // Track trunk opened
+                    PendoManager.shared().track("trunk_opened", properties: [
+                        "trunk_type": "rear",
+                        "user_id": "user_123", // Replace with actual user ID
+                        "vehicle_id": "vehicle_456" // Replace with actual vehicle ID
+                    ])
+                }) {
+                    ActionItem(icon: "arrow.up.square", text: "Trunk")
+                }
+
                 Spacer()
             }
             .padding()

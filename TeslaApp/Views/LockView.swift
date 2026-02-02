@@ -49,24 +49,41 @@ struct LockView: View {
                 Spacer()
                 
                 Button(action: {
+                    let wasLocked = isLocked
+
                     withAnimation {
                         isLocked = !isLocked
                     }
-                    
+
+                    // Track lock/unlock event
+                    if wasLocked {
+                        PendoManager.shared().track("car_unlocked", properties: [
+                            "user_id": "user_123", // Replace with actual user ID
+                            "vehicle_id": "vehicle_456", // Replace with actual vehicle ID
+                            "unlock_method": "app"
+                        ])
+                    } else {
+                        PendoManager.shared().track("car_locked", properties: [
+                            "user_id": "user_123", // Replace with actual user ID
+                            "vehicle_id": "vehicle_456", // Replace with actual vehicle ID
+                            "lock_method": "app"
+                        ])
+                    }
+
                 }){
                 HStack(spacing: 40) {
                     Text(isLocked ? "Lock" : "Unlock")
                         .font(.title2)
                         .fontWeight(.semibold)
-                    
+
                     RadialGradient(gradient: Gradient(colors: [ Color("lock_green_1"),Color("lock_green_2"), Color.white]), center: .topLeading, startRadius: 30 , endRadius: 40)
                         .frame(width: 44, height: 44)
                         .mask {
-                            
+
                             GeneralButton(icon: isLocked ? "lock.open.fill" : "lock.fill")
                         }
-                    
-                        
+
+
                 }
                 .padding()
                 .frame(height: 60)

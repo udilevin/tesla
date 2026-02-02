@@ -24,17 +24,35 @@ struct SettingsView: View {
             Image("car_gray")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-            Button(action: {}){
+            Button(action: {
+                // Track energy stats viewed
+                PendoManager.shared().track("energy_stats_viewed", properties: [
+                    "kwh_generated": "32.8",
+                    "user_id": "user_123" // Replace with actual user ID
+                ])
+            }){
                 SettingItem(icon: "bolt.batteryblock.fill", text: "Energy", subText: "32.8 kWh Genereated Today")
-                
+
             }
-            Button(action: {}){
+            Button(action: {
+                // Track impact stats viewed
+                PendoManager.shared().track("impact_stats_viewed", properties: [
+                    "self_powered_percentage": "100",
+                    "user_id": "user_123" // Replace with actual user ID
+                ])
+            }){
             SettingItem(icon: "leaf.fill", text: "Impact", subText: "100% Self Powered Today")
             }
             Button(action: {}){
             SettingItem(icon: "gearshape.fill", text: "Settings")
             }
-            Button(action: {}){
+            Button(action: {
+                // Track support requested
+                PendoManager.shared().track("support_requested", properties: [
+                    "source_screen": "settings",
+                    "user_id": "user_123" // Replace with actual user ID
+                ])
+            }){
             SettingItem(icon: "wrench.fill", text: "Support")
             }
             Spacer()

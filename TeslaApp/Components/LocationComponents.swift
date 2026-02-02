@@ -31,7 +31,22 @@ struct LocationButton: View {
     var text: String = ""
     var icon: String = ""
     var body: some View {
-        Button(action: {}){
+        Button(action: {
+            // Track summon events
+            if text == "Go to Target" {
+                PendoManager.shared().track("summon_target_set", properties: [
+                    "user_id": "user_123", // Replace with actual user ID
+                    "vehicle_id": "vehicle_456" // Replace with actual vehicle ID
+                ])
+            } else if !icon.isEmpty {
+                let direction = icon == "arrow.up" ? "forward" : icon == "arrow.down" ? "backward" : "unknown"
+                PendoManager.shared().track("summon_initiated", properties: [
+                    "summon_direction": direction,
+                    "user_id": "user_123", // Replace with actual user ID
+                    "vehicle_id": "vehicle_456" // Replace with actual vehicle ID
+                ])
+            }
+        }){
             if text.isEmpty {
                 Image(systemName: icon)
                     .imageScale(.large)

@@ -74,16 +74,25 @@ struct ControlWidget: View {
                 .frame(width: 50)
             
             Button(action: {
+                let previousMode = activeId
+
                 withAnimation {
                     self.activeId = title
                     self.isActive = true
                 }
-                
+
+                // Track climate mode selection
+                PendoManager.shared().track("climate_mode_selected", properties: [
+                    "mode_selected": title,
+                    "previous_mode": previousMode.isEmpty ? "none" : previousMode,
+                    "user_id": "user_123" // Replace with actual user ID
+                ])
+
             }){
                 Circle()
                     .foregroundColor(Color("Background"))
                     .overlay(
-                        
+
                         Image(systemName: icon)
                             .font(.system(size: 23))
                             .foregroundColor(activeId == title ? Color("lock_green_1") : Color.white.opacity(0.7))
@@ -118,12 +127,22 @@ struct ClimateWidget: View {
             VStack(alignment:.leading, spacing: 20){
                 HStack(alignment: .center, spacing: 15) {
                     Button(action: {
+                        let previousMode = activeId
+                        let finalTemp = Int(prgoress * 100)
+
                         withAnimation {
                             prgoress = 0.1
                             open = false
                             activeId = ""
                             isActive = false
                         }
+
+                        // Track climate turned off
+                        PendoManager.shared().track("climate_turned_off", properties: [
+                            "previous_mode": previousMode,
+                            "final_temperature": String(finalTemp),
+                            "user_id": "user_123" // Replace with actual user ID
+                        ])
                     }){
                     Image(systemName: "power")
                             .font(.system(size: 20, weight: .bold, design: .default))

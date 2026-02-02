@@ -65,13 +65,18 @@ struct LocationView: View {
                         GeneralButton(icon: "chevron.left")}
                     Spacer()
                     Button(action: {
+                        // Track location refreshed
+                        PendoManager.shared().track("location_refreshed", properties: [
+                            "user_id": "user_123" // Replace with actual user ID
+                        ])
+
                         locationManager.requestLocation()
                     }){
-                        
+
                         GeneralButton(icon: "scope")
                             .background(Color("Blue").opacity(0.4))
                             .clipShape(RoundedRectangle(cornerRadius: 10))
-                        
+
                     }
                 }.padding()
                 Spacer()
