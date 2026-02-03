@@ -31,14 +31,14 @@ struct LocationButton: View {
     var text: String = ""
     var icon: String = ""
     var body: some View {
-        Button(action: {}){
+        Group {
             if text.isEmpty {
                 Image(systemName: icon)
                     .imageScale(.large)
                     .padding()
             }
             else {
-            Text(text)
+                Text(text)
                     .padding()
             }
         }

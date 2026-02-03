@@ -74,16 +74,24 @@ struct ControlWidget: View {
                 .frame(width: 50)
             
             Button(action: {
+                // Track climate control activated
+                let previousMode = activeId.isEmpty ? "off" : activeId
+                PendoManager.shared().track("climate_control_activated", properties: [
+                    "climate_mode": title,
+                    "temperature_celsius": String(Int(progress * 100)),
+                    "previous_mode": previousMode
+                ])
+
                 withAnimation {
                     self.activeId = title
                     self.isActive = true
                 }
-                
+
             }){
                 Circle()
                     .foregroundColor(Color("Background"))
                     .overlay(
-                        
+
                         Image(systemName: icon)
                             .font(.system(size: 23))
                             .foregroundColor(activeId == title ? Color("lock_green_1") : Color.white.opacity(0.7))
@@ -118,6 +126,13 @@ struct ClimateWidget: View {
             VStack(alignment:.leading, spacing: 20){
                 HStack(alignment: .center, spacing: 15) {
                     Button(action: {
+                        // Track climate control stopped
+                        PendoManager.shared().track("climate_control_stopped", properties: [
+                            "climate_mode": activeId,
+                            "final_temperature": String(Int(prgoress * 100)),
+                            "duration_seconds": "300"
+                        ])
+
                         withAnimation {
                             prgoress = 0.1
                             open = false

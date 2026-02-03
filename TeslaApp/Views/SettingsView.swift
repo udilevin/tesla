@@ -24,17 +24,41 @@ struct SettingsView: View {
             Image("car_gray")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-            Button(action: {}){
+            Button(action: {
+                // Track settings item tapped - Energy
+                PendoManager.shared().track("settings_item_tapped", properties: [
+                    "setting_type": "energy",
+                    "setting_name": "Energy"
+                ])
+            }){
                 SettingItem(icon: "bolt.batteryblock.fill", text: "Energy", subText: "32.8 kWh Genereated Today")
-                
+
             }
-            Button(action: {}){
+            Button(action: {
+                // Track settings item tapped - Impact
+                PendoManager.shared().track("settings_item_tapped", properties: [
+                    "setting_type": "impact",
+                    "setting_name": "Impact"
+                ])
+            }){
             SettingItem(icon: "leaf.fill", text: "Impact", subText: "100% Self Powered Today")
             }
-            Button(action: {}){
+            Button(action: {
+                // Track settings item tapped - Settings
+                PendoManager.shared().track("settings_item_tapped", properties: [
+                    "setting_type": "settings",
+                    "setting_name": "Settings"
+                ])
+            }){
             SettingItem(icon: "gearshape.fill", text: "Settings")
             }
-            Button(action: {}){
+            Button(action: {
+                // Track settings item tapped - Support
+                PendoManager.shared().track("settings_item_tapped", properties: [
+                    "setting_type": "support",
+                    "setting_name": "Support"
+                ])
+            }){
             SettingItem(icon: "wrench.fill", text: "Support")
             }
             Spacer()

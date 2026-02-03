@@ -49,24 +49,35 @@ struct LockView: View {
                 Spacer()
                 
                 Button(action: {
+                    // Track lock toggled event
+                    let previousState = isLocked ? "locked" : "unlocked"
+                    let newState = isLocked ? "unlocked" : "locked"
+
+                    PendoManager.shared().track("lock_toggled", properties: [
+                        "action_type": newState,
+                        "new_state": newState,
+                        "previous_state": previousState,
+                        "source_screen": "lock_view"
+                    ])
+
                     withAnimation {
                         isLocked = !isLocked
                     }
-                    
+
                 }){
                 HStack(spacing: 40) {
                     Text(isLocked ? "Lock" : "Unlock")
                         .font(.title2)
                         .fontWeight(.semibold)
-                    
+
                     RadialGradient(gradient: Gradient(colors: [ Color("lock_green_1"),Color("lock_green_2"), Color.white]), center: .topLeading, startRadius: 30 , endRadius: 40)
                         .frame(width: 44, height: 44)
                         .mask {
-                            
+
                             GeneralButton(icon: isLocked ? "lock.open.fill" : "lock.fill")
                         }
-                    
-                        
+
+
                 }
                 .padding()
                 .frame(height: 60)

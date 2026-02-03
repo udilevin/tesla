@@ -24,9 +24,9 @@ struct ControlsView: View {
                     .font(.title)
                     .fontWeight(.semibold)
                     .padding(.top)
-                
+
                 IconButton(icon: "lock.fill", text: "Unlock Car")
-                
+
                 Divider()
                     .background(Color.white)
                     .opacity(0.4)
@@ -35,21 +35,28 @@ struct ControlsView: View {
                     .background(Color.white)
                     .opacity(0.4)
             }.padding()
-            
+
             Toggle(isOn: $status){
                 Text("Valet Mode")
                     .fontWeight(.semibold)
             }
+            .onChange(of: status) { newValue in
+                // Track valet mode toggled
+                PendoManager.shared().track("valet_mode_toggled", properties: [
+                    "new_state": newValue ? "on" : "off",
+                    "previous_state": newValue ? "off" : "on"
+                ])
+            }
             .padding(.horizontal)
-            
+
         }
         .frame(maxWidth:.infinity, maxHeight: .infinity)
         .background(Color.background)
         .backgroundBlur(radius: 10, opaque: true)
         .foregroundColor(Color.white)
         .navigationBarHidden(true)
-        
-        
+
+
     }
 }
 
@@ -65,18 +72,58 @@ struct CarControlsActionView: View {
         VStack(spacing: 15){
             HStack(alignment: .center, spacing: 20) {
                 Spacer()
-                ActionItem(icon: "flashlight.on.fill", text: "Flash")
-                ActionItem(icon: "speaker.wave.2.fill", text: "Hank")
-                ActionItem(icon: "key.fill", text: "Start")
+                Button(action: {
+                    // Track car action executed - Flash
+                    PendoManager.shared().track("car_action_executed", properties: [
+                        "action_type": "Flash",
+                        "source_screen": "controls"
+                    ])
+                }) {
+                    ActionItem(icon: "flashlight.on.fill", text: "Flash")
+                }
+                Button(action: {
+                    // Track car action executed - Hank
+                    PendoManager.shared().track("car_action_executed", properties: [
+                        "action_type": "Hank",
+                        "source_screen": "controls"
+                    ])
+                }) {
+                    ActionItem(icon: "speaker.wave.2.fill", text: "Hank")
+                }
+                Button(action: {
+                    // Track car action executed - Start
+                    PendoManager.shared().track("car_action_executed", properties: [
+                        "action_type": "Start",
+                        "source_screen": "controls"
+                    ])
+                }) {
+                    ActionItem(icon: "key.fill", text: "Start")
+                }
                 Spacer()
             }
             .padding()
-            
+
             HStack(alignment: .center, spacing: 20) {
                 Spacer()
-                ActionItem(icon: "arrow.up.bin", text: "Front Trunk")
-                ActionItem(icon: "arrow.up.square", text: "Trunk")
-                
+                Button(action: {
+                    // Track car action executed - Front Trunk
+                    PendoManager.shared().track("car_action_executed", properties: [
+                        "action_type": "Front Trunk",
+                        "source_screen": "controls"
+                    ])
+                }) {
+                    ActionItem(icon: "arrow.up.bin", text: "Front Trunk")
+                }
+                Button(action: {
+                    // Track car action executed - Trunk
+                    PendoManager.shared().track("car_action_executed", properties: [
+                        "action_type": "Trunk",
+                        "source_screen": "controls"
+                    ])
+                }) {
+                    ActionItem(icon: "arrow.up.square", text: "Trunk")
+                }
+
                 Spacer()
             }
             .padding()

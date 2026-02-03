@@ -32,7 +32,10 @@ struct ActionViewHeader: View {
             Spacer()
             if isEdit{
                 Button {
-                    
+                    // Track quick shortcuts edit tapped
+                    PendoManager.shared().track("quick_shortcuts_edit_tapped", properties: [
+                        "current_shortcuts_count": "4"
+                    ])
                 } label: {
                     Text("Edit")
                         .foregroundColor(.gray)

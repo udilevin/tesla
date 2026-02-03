@@ -65,13 +65,21 @@ struct LocationView: View {
                         GeneralButton(icon: "chevron.left")}
                     Spacer()
                     Button(action: {
+                        // Track location requested
+                        if let location = locationManager.location {
+                            PendoManager.shared().track("location_requested", properties: [
+                                "latitude": String(location.latitude),
+                                "longitude": String(location.longitude),
+                                "accuracy": "high"
+                            ])
+                        }
                         locationManager.requestLocation()
                     }){
-                        
+
                         GeneralButton(icon: "scope")
                             .background(Color("Blue").opacity(0.4))
                             .clipShape(RoundedRectangle(cornerRadius: 10))
-                        
+
                     }
                 }.padding()
                 Spacer()
@@ -113,10 +121,37 @@ struct LocationBottomView: View {
                     .font(.system(.subheadline))
                     .opacity(0.6)
                     .padding(.bottom)
-                LocationButton(text: "Go to Target")
+                Button(action: {
+                    // Track summon action triggered
+                    PendoManager.shared().track("summon_action_triggered", properties: [
+                        "action_type": "go_to_target",
+                        "direction": "forward",
+                        "current_location": "Postmaster, Anna Nagar"
+                    ])
+                }) {
+                    LocationButton(text: "Go to Target")
+                }
                 HStack{
-                    LocationButton(icon: "arrow.up")
-                    LocationButton(icon: "arrow.down")
+                    Button(action: {
+                        // Track summon action triggered - up
+                        PendoManager.shared().track("summon_action_triggered", properties: [
+                            "action_type": "directional",
+                            "direction": "up",
+                            "current_location": "Postmaster, Anna Nagar"
+                        ])
+                    }) {
+                        LocationButton(icon: "arrow.up")
+                    }
+                    Button(action: {
+                        // Track summon action triggered - down
+                        PendoManager.shared().track("summon_action_triggered", properties: [
+                            "action_type": "directional",
+                            "direction": "down",
+                            "current_location": "Postmaster, Anna Nagar"
+                        ])
+                    }) {
+                        LocationButton(icon: "arrow.down")
+                    }
                 }
             }
             .padding()

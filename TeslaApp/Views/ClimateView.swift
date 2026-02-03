@@ -87,18 +87,21 @@ struct ClimateView_Previews: PreviewProvider {
 
 struct CircleProgressView: View {
     @Binding var progress: Double
+    @State private var previousProgress: Double = 0.1
+    @State private var isDragging = false
+
     var body: some View {
         ZStack {
-            
+
             Image("progress_bg")
-            
+
             Circle()
                 .stroke(
                     Color("Background").opacity(0.5),
                     lineWidth: 20
                 )
                 .frame(width: 145, height: 145)
-            
+
             Circle()
                 .trim(from: 0, to: progress)
                 .stroke(
@@ -112,12 +115,24 @@ struct CircleProgressView: View {
                 .rotationEffect(.degrees(-90))
             // 1
                 .animation(.easeOut, value: progress)
-            
+                .onChange(of: progress) { newValue in
+                    // Track temperature adjustment on change completion
+                    if abs(newValue - previousProgress) > 0.05 {
+                        PendoManager.shared().track("climate_temperature_adjusted", properties: [
+                            "new_temperature": String(Int(newValue * 100)),
+                            "previous_temperature": String(Int(previousProgress * 100)),
+                            "climate_mode": "active",
+                            "adjustment_delta": String(Int((newValue - previousProgress) * 100))
+                        ])
+                        previousProgress = newValue
+                    }
+                }
+
             Text("\(Int(progress * 100))º C")
                 .font(.largeTitle)
                 .fontWeight(.bold)
-            
-            
+
+
         }
     }
 }

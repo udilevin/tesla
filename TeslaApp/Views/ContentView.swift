@@ -70,11 +70,28 @@ struct ContentView: View {
                         MediaPlayerWidget()
                             .zIndex(1)
                             .transition(.move(edge: .bottom))
+                            .onAppear {
+                                // Track media player opened
+                                PendoManager.shared().track("media_player_opened", properties: [
+                                    "source_screen": "home",
+                                    "current_song": "Don't take the Money",
+                                    "current_artist": "Bleachers"
+                                ])
+                            }
                     }
                     else if (title == "Charging"){
                         ChargingWidget(open: $openNotification)
                             .zIndex(1)
                             .transition(.move(edge: .bottom))
+                            .onAppear {
+                                // Track charging started
+                                PendoManager.shared().track("charging_started", properties: [
+                                    "current_miles": "237",
+                                    "charge_limit_miles": "315",
+                                    "estimated_time_remaining": "3h 55m",
+                                    "charge_rate": "30 mi/hour"
+                                ])
+                            }
                     }
                     else {
                         ActionNotification(open: $openNotification, icon: icon, text: title)
@@ -102,15 +119,21 @@ struct ContentView_Previews: PreviewProvider {
 
 
 struct VoiceCommandButton: View{
-    
+
     @Binding var open: Bool
-    
+
     var body: some View {
         VStack{
             Spacer()
             HStack{
                 Spacer()
                 Button(action: {
+                    // Track voice command opened event
+                    PendoManager.shared().track("voice_command_opened", properties: [
+                        "source_screen": "home",
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+
                     withAnimation {
                         open = true
                     }
@@ -141,7 +164,7 @@ struct HomeHeader: View {
                     .background(Color("Red"))
                     .foregroundColor(Color.white)
                     .clipShape(Capsule())
-                
+
                 Text("Mach Five")
                     .font(.largeTitle)
                     .fontWeight(.semibold)
@@ -151,13 +174,26 @@ struct HomeHeader: View {
             HStack{
                 NavigationLink (
                     destination: LockView()
+                        .onAppear {
+                            // Track lock screen viewed
+                            PendoManager.shared().track("lock_screen_viewed", properties: [
+                                "source_screen": "home",
+                                "current_lock_state": "locked"
+                            ])
+                        }
                 ) {
-                    
+
                     GeneralButton(icon: "lock.fill")
-                    
+
                 }
                 NavigationLink (
                     destination: SettingsView()
+                        .onAppear {
+                            // Track settings screen viewed
+                            PendoManager.shared().track("settings_screen_viewed", properties: [
+                                "source_screen": "home"
+                            ])
+                        }
                 ) {
                     GeneralButton(icon: "gear")}
             }
@@ -204,7 +240,7 @@ struct ActionsView: View {
     var title: String
     var isEdit: Bool = false
     var items: [ActionModel]
-    
+
     @Binding var sTitle: String
     @Binding var sIcon: String
     var body: some View {
@@ -212,10 +248,27 @@ struct ActionsView: View {
             ActionViewHeader(title: title, isEdit: isEdit)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(alignment: .top){
-                    ForEach(items, id: \.self){ item in
+                    ForEach(items.indices, id: \.self) { index in
+                        let item = items[index]
                         Button(action: {
                             sTitle = item.text
                             sIcon = item.icon
+
+                            // Track shortcut or recent action tapped
+                            if title == "Quick Shortcuts" {
+                                PendoManager.shared().track("quick_shortcut_tapped", properties: [
+                                    "shortcut_name": item.text,
+                                    "shortcut_icon": item.icon,
+                                    "shortcut_position": String(index)
+                                ])
+                            } else if title == "Recent Actions" {
+                                PendoManager.shared().track("recent_action_tapped", properties: [
+                                    "action_name": item.text,
+                                    "action_icon": item.icon,
+                                    "action_position": String(index)
+                                ])
+                            }
+
                             withAnimation {
                                 open = true
                             }
@@ -223,11 +276,11 @@ struct ActionsView: View {
                             ActionItem(icon: item.icon, text: item.text)
                         }
                     }
-                    
-                    
+
+
                 }
             }
-            
+
         }
     }
 }
@@ -238,27 +291,61 @@ struct AllSettingsView: View {
         VStack {
             ActionViewHeader(title: "All Settings")
             LazyVGrid(columns: [GridItem(.fixed(170)),GridItem(.fixed(170))]) {
-                NavigationLink(destination: ControlsView()) {
+                NavigationLink(destination: ControlsView()
+                    .onAppear {
+                        // Track controls screen viewed
+                        PendoManager.shared().track("controls_screen_viewed", properties: [
+                            "source_screen": "home"
+                        ])
+                    }) {
                     AllSettingsItem(icon: "car.fill", text: "Controls")}
-                NavigationLink(destination:  ClimateView()) {
+                NavigationLink(destination:  ClimateView()
+                    .onAppear {
+                        // Track climate screen viewed
+                        PendoManager.shared().track("climate_screen_viewed", properties: [
+                            "source_screen": "home",
+                            "current_temperature": "24"
+                        ])
+                    }) {
                     AllSettingsItem(icon: "sun.min.fill", text: "Climate", subtitle: "interior 24º C",  isActive: true)}
-                NavigationLink(destination: LocationView()) {
+                NavigationLink(destination: LocationView()
+                    .onAppear {
+                        // Track location screen viewed
+                        PendoManager.shared().track("location_screen_viewed", properties: [
+                            "source_screen": "home"
+                        ])
+                    }) {
                     AllSettingsItem(icon: "location.fill", text: "Location", subtitle: "Anna Nagar")}
-                Button(action: {}){
+                Button(action: {
+                    // Track security screen viewed
+                    PendoManager.shared().track("security_screen_viewed", properties: [
+                        "events_detected_count": "0"
+                    ])
+                }){
                     AllSettingsItem(icon: "checkerboard.shield", text: "Security", subtitle: "0 EVENTS DETECTED")}
-                Button(action: {}){
+                Button(action: {
+                    // Track upgrades screen viewed
+                    PendoManager.shared().track("upgrades_screen_viewed", properties: [
+                        "source_screen": "home"
+                    ])
+                }){
                     AllSettingsItem(icon: "sparkles", text: "Upgrades")}
-                
+
             }
-            
-            
+
+
         }
     }
 }
 
 struct ReorderButton: View {
     var body: some View {
-        Button(action: {}){
+        Button(action: {
+            // Track reorder groups tapped
+            PendoManager.shared().track("reorder_groups_tapped", properties: [
+                "source_screen": "home"
+            ])
+        }){
             Text("Reorder Groups")
                 .font(.caption)
                 .padding(.vertical, 8)

@@ -22,6 +22,12 @@ struct ActionNotification: View {
                     .fontWeight(.semibold)
                 Spacer()
                 Button(action: {
+                    // Track action notification cancelled
+                    PendoManager.shared().track("action_notification_cancelled", properties: [
+                        "action_type": text,
+                        "notification_type": "action"
+                    ])
+
                     withAnimation {
                         open = false
                     }
@@ -29,7 +35,7 @@ struct ActionNotification: View {
                     Text("Cancel")
                         .foregroundColor(Color.white.opacity(0.7))
                 }
-                
+
             }
             .padding(20)
             .foregroundColor(Color.white)
@@ -37,21 +43,21 @@ struct ActionNotification: View {
             .backgroundBlur(radius: 10, opaque: true)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .padding()
-        
+
         }
         .edgesIgnoringSafeArea(.bottom)
     }
 }
 
 struct VoiceWidget: View {
-    
+
     @Binding var open: Bool
     var text: String = "Go to time square"
     var body: some View {
         VStack {
             Spacer()
             VStack(spacing:0) {
-                
+
                 Image("voice_bg")
                     .aspectRatio(contentMode: .fill)
                 HStack(alignment: .center) {
@@ -62,7 +68,7 @@ struct VoiceWidget: View {
                         .font(.title3)
                         .fontWeight(.semibold)
                     Spacer()
-                    
+
                     Button(action: {
                         withAnimation {
                             open = false
@@ -76,13 +82,21 @@ struct VoiceWidget: View {
                 .foregroundColor(Color.black)
                 .padding()
                 .background(Color("Green"))
-                
-                
+
+
             }
-            
+
         }
         .edgesIgnoringSafeArea(.bottom)
-        
+        .onAppear {
+            // Track voice command submitted
+            PendoManager.shared().track("voice_command_submitted", properties: [
+                "command_text": text,
+                "command_type": "navigation",
+                "success": "true"
+            ])
+        }
+
     }
 }
 
@@ -133,16 +147,40 @@ struct MediaPlayerWidget: View {
                 //MARK: - Controls
                 HStack(alignment: .center){
                     HStack(spacing: 10){
-                        Button(action: {}){
+                        Button(action: {
+                            // Track media playback controlled - previous
+                            PendoManager.shared().track("media_playback_controlled", properties: [
+                                "action_type": "previous",
+                                "song_title": "Don't take the Money",
+                                "artist": "Bleachers",
+                                "current_position_seconds": "65"
+                            ])
+                        }){
                         Image(systemName: "backward.fill")
                                 .font(.system(size: 20))
                             .opacity(0.7)
                         }
-                        Button(action: {}){
+                        Button(action: {
+                            // Track media playback controlled - play/pause
+                            PendoManager.shared().track("media_playback_controlled", properties: [
+                                "action_type": "playpause",
+                                "song_title": "Don't take the Money",
+                                "artist": "Bleachers",
+                                "current_position_seconds": "65"
+                            ])
+                        }){
                         Image(systemName: "playpause.fill")
                                 .font(.system(size: 20))
                         }
-                        Button(action: {}){
+                        Button(action: {
+                            // Track media playback controlled - next
+                            PendoManager.shared().track("media_playback_controlled", properties: [
+                                "action_type": "next",
+                                "song_title": "Don't take the Money",
+                                "artist": "Bleachers",
+                                "current_position_seconds": "65"
+                            ])
+                        }){
                         Image(systemName: "forward.fill")
                                 .font(.system(size: 20))
                             .opacity(0.7)
@@ -150,12 +188,19 @@ struct MediaPlayerWidget: View {
                     }
                     Spacer()
                     HStack(spacing: 10){
-                        Button(action: {}){
+                        Button(action: {
+                            // Track media volume adjusted - decrease
+                            PendoManager.shared().track("media_volume_adjusted", properties: [
+                                "new_volume_level": "45",
+                                "previous_volume_level": "50",
+                                "adjustment_type": "decrease"
+                            ])
+                        }){
                         Image(systemName: "minus")
                                 .font(.system(size: 20))
                             .opacity(0.7)
                         }
-                        
+
                         RadialGradient(gradient: Gradient(colors: [Color.white, Color.white.opacity(0.2)]), center: .leading, startRadius: 30, endRadius: 32)
                                 .frame(width: 44, height: 44)
                                 .mask {
@@ -164,8 +209,15 @@ struct MediaPlayerWidget: View {
                                                 .font(.system(size: 20))
                                         }
                                 }
-                        
-                        Button(action: {}){
+
+                        Button(action: {
+                            // Track media volume adjusted - increase
+                            PendoManager.shared().track("media_volume_adjusted", properties: [
+                                "new_volume_level": "55",
+                                "previous_volume_level": "50",
+                                "adjustment_type": "increase"
+                            ])
+                        }){
                         Image(systemName: "plus")
                                 .font(.system(size: 20))
                             .opacity(0.7)
@@ -226,6 +278,14 @@ struct ChargingWidget: View {
                 
                 //MARK: - Controls
                 Button(action: {
+                    // Track charging stopped
+                    PendoManager.shared().track("charging_stopped", properties: [
+                        "current_miles": "237",
+                        "charge_limit_miles": "315",
+                        "charge_percentage": "75",
+                        "charging_duration_minutes": "120"
+                    ])
+
                     withAnimation {
                         open = false
                     }

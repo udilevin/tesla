@@ -11,7 +11,15 @@ struct IconButton: View {
     var icon: String
     var text: String
     var body: some View {
-        Button(action: {}){
+        Button(action: {
+            // Track car unlocked from controls
+            if text == "Unlock Car" {
+                PendoManager.shared().track("car_unlocked_from_controls", properties: [
+                    "source_screen": "controls",
+                    "timestamp": ISO8601DateFormatter().string(from: Date())
+                ])
+            }
+        }){
             Label(text, systemImage: icon)
         }
         .frame(maxWidth: .infinity)
