@@ -65,13 +65,18 @@ struct LocationView: View {
                         GeneralButton(icon: "chevron.left")}
                     Spacer()
                     Button(action: {
+                        // Track location requested
+                        pendo_track("location_requested", properties: [
+                            "timestamp": ISO8601DateFormatter().string(from: Date())
+                        ])
+
                         locationManager.requestLocation()
                     }){
-                        
+
                         GeneralButton(icon: "scope")
                             .background(Color("Blue").opacity(0.4))
                             .clipShape(RoundedRectangle(cornerRadius: 10))
-                        
+
                     }
                 }.padding()
                 Spacer()
@@ -147,9 +152,17 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        
+
         guard let location = locations.first else { return }
-                
+
+                // Track location update success
+                pendo_track("location_update_success", properties: [
+                    "latitude": location.coordinate.latitude,
+                    "longitude": location.coordinate.longitude,
+                    "accuracy": location.horizontalAccuracy,
+                    "timestamp": ISO8601DateFormatter().string(from: Date())
+                ])
+
                 DispatchQueue.main.async {
                     self.location = location.coordinate
                     self.region = MKCoordinateRegion(
@@ -164,6 +177,12 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
    
     
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        // Track location update failed
+        pendo_track("location_update_failed", properties: [
+            "error_message": error.localizedDescription,
+            "timestamp": ISO8601DateFormatter().string(from: Date())
+        ])
+
         print(error.localizedDescription)
     }
 }

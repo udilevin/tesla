@@ -74,11 +74,21 @@ struct ControlWidget: View {
                 .frame(width: 50)
             
             Button(action: {
+                let previousMode = self.activeId
+
+                // Track climate mode changed
+                pendo_track("climate_mode_changed", properties: [
+                    "climate_mode": title,
+                    "previous_mode": previousMode.isEmpty ? "none" : previousMode,
+                    "target_temperature": Int(progress * 100),
+                    "timestamp": ISO8601DateFormatter().string(from: Date())
+                ])
+
                 withAnimation {
                     self.activeId = title
                     self.isActive = true
                 }
-                
+
             }){
                 Circle()
                     .foregroundColor(Color("Background"))
@@ -118,6 +128,13 @@ struct ClimateWidget: View {
             VStack(alignment:.leading, spacing: 20){
                 HStack(alignment: .center, spacing: 15) {
                     Button(action: {
+                        // Track climate control turned off
+                        pendo_track("climate_control_turned_off", properties: [
+                            "active_mode": activeId,
+                            "final_temperature": Int(prgoress * 100),
+                            "timestamp": ISO8601DateFormatter().string(from: Date())
+                        ])
+
                         withAnimation {
                             prgoress = 0.1
                             open = false

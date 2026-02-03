@@ -31,7 +31,15 @@ struct LocationButton: View {
     var text: String = ""
     var icon: String = ""
     var body: some View {
-        Button(action: {}){
+        Button(action: {
+            // Track summon activated
+            let summonAction = text.isEmpty ? icon : text
+            pendo_track("summon_activated", properties: [
+                "summon_action": summonAction,
+                "direction": icon.isEmpty ? "target" : icon,
+                "timestamp": ISO8601DateFormatter().string(from: Date())
+            ])
+        }){
             if text.isEmpty {
                 Image(systemName: icon)
                     .imageScale(.large)

@@ -49,10 +49,20 @@ struct LockView: View {
                 Spacer()
                 
                 Button(action: {
+                    let previousLockStatus = isLocked
+
+                    // Track lock/unlock event
+                    let eventName = isLocked ? "car_unlocked" : "car_locked"
+                    pendo_track(eventName, properties: [
+                        "lock_status": !isLocked,
+                        "previous_lock_status": previousLockStatus,
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+
                     withAnimation {
                         isLocked = !isLocked
                     }
-                    
+
                 }){
                 HStack(spacing: 40) {
                     Text(isLocked ? "Lock" : "Unlock")

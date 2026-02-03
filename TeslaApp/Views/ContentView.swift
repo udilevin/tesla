@@ -67,11 +67,23 @@ struct ContentView: View {
                 
                 if openNotification {
                     if (title == "Media Controls"){
+                        // Track media player opened event
+                        let _ = pendo_track("media_player_opened", properties: [
+                            "timestamp": ISO8601DateFormatter().string(from: Date())
+                        ])
+
                         MediaPlayerWidget()
                             .zIndex(1)
                             .transition(.move(edge: .bottom))
                     }
                     else if (title == "Charging"){
+                        // Track charging started event
+                        let _ = pendo_track("charging_started", properties: [
+                            "current_battery_level": "237 miles",
+                            "charge_limit": "315 miles",
+                            "timestamp": ISO8601DateFormatter().string(from: Date())
+                        ])
+
                         ChargingWidget(open: $openNotification)
                             .zIndex(1)
                             .transition(.move(edge: .bottom))
@@ -111,6 +123,11 @@ struct VoiceCommandButton: View{
             HStack{
                 Spacer()
                 Button(action: {
+                    // Track voice command opened event
+                    pendo_track("voice_command_opened", properties: [
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+
                     withAnimation {
                         open = true
                     }
@@ -159,7 +176,14 @@ struct HomeHeader: View {
                 NavigationLink (
                     destination: SettingsView()
                 ) {
-                    GeneralButton(icon: "gear")}
+                    GeneralButton(icon: "gear")
+                        .simultaneousGesture(TapGesture().onEnded {
+                            // Track settings view opened
+                            pendo_track("settings_view_opened", properties: [
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        })
+                }
             }
         }
         .padding(.top)
@@ -214,6 +238,15 @@ struct ActionsView: View {
                 HStack(alignment: .top){
                     ForEach(items, id: \.self){ item in
                         Button(action: {
+                            // Track action triggered event based on section
+                            let eventName = title == "Quick Shortcuts" ? "quick_action_triggered" : "recent_action_triggered"
+                            pendo_track(eventName, properties: [
+                                "action_name": item.text,
+                                "action_type": item.icon,
+                                "source_section": title,
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+
                             sTitle = item.text
                             sIcon = item.icon
                             withAnimation {
@@ -239,11 +272,34 @@ struct AllSettingsView: View {
             ActionViewHeader(title: "All Settings")
             LazyVGrid(columns: [GridItem(.fixed(170)),GridItem(.fixed(170))]) {
                 NavigationLink(destination: ControlsView()) {
-                    AllSettingsItem(icon: "car.fill", text: "Controls")}
+                    AllSettingsItem(icon: "car.fill", text: "Controls")
+                        .simultaneousGesture(TapGesture().onEnded {
+                            // Track controls view opened
+                            pendo_track("controls_view_opened", properties: [
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        })
+                }
                 NavigationLink(destination:  ClimateView()) {
-                    AllSettingsItem(icon: "sun.min.fill", text: "Climate", subtitle: "interior 24º C",  isActive: true)}
+                    AllSettingsItem(icon: "sun.min.fill", text: "Climate", subtitle: "interior 24º C",  isActive: true)
+                        .simultaneousGesture(TapGesture().onEnded {
+                            // Track climate control opened
+                            pendo_track("climate_control_opened", properties: [
+                                "current_temperature": "24",
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        })
+                }
                 NavigationLink(destination: LocationView()) {
-                    AllSettingsItem(icon: "location.fill", text: "Location", subtitle: "Anna Nagar")}
+                    AllSettingsItem(icon: "location.fill", text: "Location", subtitle: "Anna Nagar")
+                        .simultaneousGesture(TapGesture().onEnded {
+                            // Track location view opened
+                            pendo_track("location_view_opened", properties: [
+                                "current_location": "Anna Nagar",
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        })
+                }
                 Button(action: {}){
                     AllSettingsItem(icon: "checkerboard.shield", text: "Security", subtitle: "0 EVENTS DETECTED")}
                 Button(action: {}){
@@ -258,7 +314,12 @@ struct AllSettingsView: View {
 
 struct ReorderButton: View {
     var body: some View {
-        Button(action: {}){
+        Button(action: {
+            // Track reorder groups tapped
+            pendo_track("reorder_groups_tapped", properties: [
+                "timestamp": ISO8601DateFormatter().string(from: Date())
+            ])
+        }){
             Text("Reorder Groups")
                 .font(.caption)
                 .padding(.vertical, 8)

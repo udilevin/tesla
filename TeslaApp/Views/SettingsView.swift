@@ -24,17 +24,43 @@ struct SettingsView: View {
             Image("car_gray")
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-            Button(action: {}){
+            Button(action: {
+                // Track settings section viewed
+                pendo_track("settings_section_viewed", properties: [
+                    "settings_section": "Energy",
+                    "section_subtitle": "32.8 kWh Genereated Today",
+                    "timestamp": ISO8601DateFormatter().string(from: Date())
+                ])
+            }){
                 SettingItem(icon: "bolt.batteryblock.fill", text: "Energy", subText: "32.8 kWh Genereated Today")
-                
+
             }
-            Button(action: {}){
+            Button(action: {
+                // Track settings section viewed
+                pendo_track("settings_section_viewed", properties: [
+                    "settings_section": "Impact",
+                    "section_subtitle": "100% Self Powered Today",
+                    "timestamp": ISO8601DateFormatter().string(from: Date())
+                ])
+            }){
             SettingItem(icon: "leaf.fill", text: "Impact", subText: "100% Self Powered Today")
             }
-            Button(action: {}){
+            Button(action: {
+                // Track settings section viewed
+                pendo_track("settings_section_viewed", properties: [
+                    "settings_section": "Settings",
+                    "timestamp": ISO8601DateFormatter().string(from: Date())
+                ])
+            }){
             SettingItem(icon: "gearshape.fill", text: "Settings")
             }
-            Button(action: {}){
+            Button(action: {
+                // Track settings section viewed
+                pendo_track("settings_section_viewed", properties: [
+                    "settings_section": "Support",
+                    "timestamp": ISO8601DateFormatter().string(from: Date())
+                ])
+            }){
             SettingItem(icon: "wrench.fill", text: "Support")
             }
             Spacer()

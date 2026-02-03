@@ -32,7 +32,11 @@ struct ActionViewHeader: View {
             Spacer()
             if isEdit{
                 Button {
-                    
+                    // Track quick shortcuts edit tapped
+                    pendo_track("quick_shortcuts_edit_tapped", properties: [
+                        "section": title,
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
                 } label: {
                     Text("Edit")
                         .foregroundColor(.gray)

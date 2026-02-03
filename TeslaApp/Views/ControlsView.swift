@@ -40,6 +40,14 @@ struct ControlsView: View {
                 Text("Valet Mode")
                     .fontWeight(.semibold)
             }
+            .onChange(of: status) { newValue in
+                // Track valet mode toggled
+                pendo_track("valet_mode_toggled", properties: [
+                    "valet_mode_enabled": newValue,
+                    "previous_status": !newValue,
+                    "timestamp": ISO8601DateFormatter().string(from: Date())
+                ])
+            }
             .padding(.horizontal)
             
         }
@@ -65,18 +73,63 @@ struct CarControlsActionView: View {
         VStack(spacing: 15){
             HStack(alignment: .center, spacing: 20) {
                 Spacer()
-                ActionItem(icon: "flashlight.on.fill", text: "Flash")
-                ActionItem(icon: "speaker.wave.2.fill", text: "Hank")
-                ActionItem(icon: "key.fill", text: "Start")
+                Button(action: {
+                    // Track car control action
+                    pendo_track("car_control_action_triggered", properties: [
+                        "control_action": "Flash",
+                        "action_location": "top_row",
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+                }) {
+                    ActionItem(icon: "flashlight.on.fill", text: "Flash")
+                }
+                Button(action: {
+                    // Track car control action
+                    pendo_track("car_control_action_triggered", properties: [
+                        "control_action": "Hank",
+                        "action_location": "top_row",
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+                }) {
+                    ActionItem(icon: "speaker.wave.2.fill", text: "Hank")
+                }
+                Button(action: {
+                    // Track car control action
+                    pendo_track("car_control_action_triggered", properties: [
+                        "control_action": "Start",
+                        "action_location": "top_row",
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+                }) {
+                    ActionItem(icon: "key.fill", text: "Start")
+                }
                 Spacer()
             }
             .padding()
-            
+
             HStack(alignment: .center, spacing: 20) {
                 Spacer()
-                ActionItem(icon: "arrow.up.bin", text: "Front Trunk")
-                ActionItem(icon: "arrow.up.square", text: "Trunk")
-                
+                Button(action: {
+                    // Track car control action
+                    pendo_track("car_control_action_triggered", properties: [
+                        "control_action": "Front Trunk",
+                        "action_location": "bottom_row",
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+                }) {
+                    ActionItem(icon: "arrow.up.bin", text: "Front Trunk")
+                }
+                Button(action: {
+                    // Track car control action
+                    pendo_track("car_control_action_triggered", properties: [
+                        "control_action": "Trunk",
+                        "action_location": "bottom_row",
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+                }) {
+                    ActionItem(icon: "arrow.up.square", text: "Trunk")
+                }
+
                 Spacer()
             }
             .padding()

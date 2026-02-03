@@ -64,6 +64,12 @@ struct VoiceWidget: View {
                     Spacer()
                     
                     Button(action: {
+                        // Track voice command closed event
+                        pendo_track("voice_command_closed", properties: [
+                            "voice_command_text": text,
+                            "timestamp": ISO8601DateFormatter().string(from: Date())
+                        ])
+
                         withAnimation {
                             open = false
                         }
@@ -133,16 +139,36 @@ struct MediaPlayerWidget: View {
                 //MARK: - Controls
                 HStack(alignment: .center){
                     HStack(spacing: 10){
-                        Button(action: {}){
+                        Button(action: {
+                            // Track media track skipped backward
+                            pendo_track("media_track_skipped", properties: [
+                                "direction": "backward",
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        }){
                         Image(systemName: "backward.fill")
                                 .font(.system(size: 20))
                             .opacity(0.7)
                         }
-                        Button(action: {}){
+                        Button(action: {
+                            // Track media play/pause
+                            pendo_track("media_play_pause", properties: [
+                                "action": "toggle",
+                                "song_title": "Don't take the Money",
+                                "artist": "Bleachers",
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        }){
                         Image(systemName: "playpause.fill")
                                 .font(.system(size: 20))
                         }
-                        Button(action: {}){
+                        Button(action: {
+                            // Track media track skipped forward
+                            pendo_track("media_track_skipped", properties: [
+                                "direction": "forward",
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        }){
                         Image(systemName: "forward.fill")
                                 .font(.system(size: 20))
                             .opacity(0.7)
@@ -150,12 +176,18 @@ struct MediaPlayerWidget: View {
                     }
                     Spacer()
                     HStack(spacing: 10){
-                        Button(action: {}){
+                        Button(action: {
+                            // Track media volume decreased
+                            pendo_track("media_volume_changed", properties: [
+                                "volume_change": "decrease",
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        }){
                         Image(systemName: "minus")
                                 .font(.system(size: 20))
                             .opacity(0.7)
                         }
-                        
+
                         RadialGradient(gradient: Gradient(colors: [Color.white, Color.white.opacity(0.2)]), center: .leading, startRadius: 30, endRadius: 32)
                                 .frame(width: 44, height: 44)
                                 .mask {
@@ -164,8 +196,14 @@ struct MediaPlayerWidget: View {
                                                 .font(.system(size: 20))
                                         }
                                 }
-                        
-                        Button(action: {}){
+
+                        Button(action: {
+                            // Track media volume increased
+                            pendo_track("media_volume_changed", properties: [
+                                "volume_change": "increase",
+                                "timestamp": ISO8601DateFormatter().string(from: Date())
+                            ])
+                        }){
                         Image(systemName: "plus")
                                 .font(.system(size: 20))
                             .opacity(0.7)
@@ -226,6 +264,12 @@ struct ChargingWidget: View {
                 
                 //MARK: - Controls
                 Button(action: {
+                    // Track charging stopped event
+                    pendo_track("charging_stopped", properties: [
+                        "battery_level_at_stop": "237 miles",
+                        "timestamp": ISO8601DateFormatter().string(from: Date())
+                    ])
+
                     withAnimation {
                         open = false
                     }
