@@ -28,6 +28,8 @@
 		08CFA7F02884FEB40042EB92 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CFA7EF2884FEB40042EB92 /* SettingsView.swift */; };
 		08CFA7F22884FF790042EB92 /* LockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08CFA7F12884FF790042EB92 /* LockView.swift */; };
 		BFEB448A288E89A8005598A8 /* ClimateComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFEB4489288E89A8005598A8 /* ClimateComponents.swift */; };
+		4D5FC94C8699482F99EEB9DCA0DF3E7C /* Pendo in Frameworks */ = {isa = PBXBuildFile; productRef = D97FC4039AB44A18BBF36D5A15159EFB /* Pendo */; };
+		59C5A028E9AA4E5083312E24E104446D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06673F7E0F294420B250A08648217248 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +54,8 @@
 		08CFA7EF2884FEB40042EB92 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		08CFA7F12884FF790042EB92 /* LockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockView.swift; sourceTree = "<group>"; };
 		BFEB4489288E89A8005598A8 /* ClimateComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClimateComponents.swift; sourceTree = "<group>"; };
+		06673F7E0F294420B250A08648217248 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		05AD81190B3142C9A5983BC86A1518A4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -60,6 +64,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				08B71ADB288649D7008D120F /* Sliders in Frameworks */,
+				4D5FC94C8699482F99EEB9DCA0DF3E7C /* Pendo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -90,6 +95,8 @@
 				08CC3D9228829694002DDBCA /* Components */,
 				08CC3D912882968F002DDBCA /* Views */,
 				08CC3D832882958A002DDBCA /* TeslaAppApp.swift */,
+				06673F7E0F294420B250A08648217248 /* AppDelegate.swift */,
+				05AD81190B3142C9A5983BC86A1518A4 /* Info.plist */,
 				08CC3D872882958C002DDBCA /* Assets.xcassets */,
 				08CC3D892882958C002DDBCA /* Preview Content */,
 			);
@@ -167,6 +174,7 @@
 			name = TeslaApp;
 			packageProductDependencies = (
 				08B71ADA288649D7008D120F /* Sliders */,
+				D97FC4039AB44A18BBF36D5A15159EFB /* Pendo */,
 			);
 			productName = TeslaApp;
 			productReference = 08CC3D802882958A002DDBCA /* TeslaApp.app */;
@@ -198,6 +206,7 @@
 			mainGroup = 08CC3D772882958A002DDBCA;
 			packageReferences = (
 				08B71AD9288649D7008D120F /* XCRemoteSwiftPackageReference "swiftui-sliders" */,
+				3B4D83A26C4241809ABBB12B4C162015 /* XCRemoteSwiftPackageReference "pendo-mobile-sdk" */,
 			);
 			productRefGroup = 08CC3D812882958A002DDBCA /* Products */;
 			projectDirPath = "";
@@ -238,6 +247,7 @@
 				08B71AD42886422C008D120F /* Utils.swift in Sources */,
 				08CC3DA8288299B0002DDBCA /* LocationComponents.swift in Sources */,
 				08CC3D842882958A002DDBCA /* TeslaAppApp.swift in Sources */,
+				59C5A028E9AA4E5083312E24E104446D /* AppDelegate.swift in Sources */,
 				08CC3D9E28829758002DDBCA /* LocationView.swift in Sources */,
 				08CFA7F22884FF790042EB92 /* LockView.swift in Sources */,
 				08CC3D9C2882974D002DDBCA /* ControlsView.swift in Sources */,
@@ -372,7 +382,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"TeslaApp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TeslaApp/Info.plist;
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Please allow app to use your location";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "App uses your location";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -402,7 +413,8 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "\"TeslaApp/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TeslaApp/Info.plist;
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Please allow app to use your location";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "App uses your location";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -455,6 +467,14 @@
 				minimumVersion = 2.0.0;
 			};
 		};
+		3B4D83A26C4241809ABBB12B4C162015 /* XCRemoteSwiftPackageReference "pendo-mobile-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/pendo-io/pendo-mobile-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -462,6 +482,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 08B71AD9288649D7008D120F /* XCRemoteSwiftPackageReference "swiftui-sliders" */;
 			productName = Sliders;
+		};
+		D97FC4039AB44A18BBF36D5A15159EFB /* Pendo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3B4D83A26C4241809ABBB12B4C162015 /* XCRemoteSwiftPackageReference "pendo-mobile-sdk" */;
+			productName = Pendo;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
